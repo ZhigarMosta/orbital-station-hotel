@@ -65,7 +65,6 @@ const TESTIMONIALS = [
 export default function HomePage() {
   return (
     <>
-      {/* ===== HERO ===== */}
       <section className="hero">
         <div className="stars-bg" aria-hidden="true"></div>
         <div className="hero__orbs" aria-hidden="true">
@@ -113,7 +112,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== ABOUT ===== */}
       <section className="section about" id="about">
         <div className="container">
           <h2 className="section-title">О нас</h2>
@@ -170,7 +168,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== FEATURES ===== */}
       <section className="section features">
         <div className="container">
           <h2 className="section-title">Почему Orbital Hotel?</h2>
@@ -189,7 +186,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== TESTIMONIALS ===== */}
       <section className="section testimonials">
         <div className="container">
           <h2 className="section-title">Отзывы гостей</h2>
@@ -213,7 +209,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== CTA ===== */}
       <section className="section cta-section">
         <div className="stars-bg" aria-hidden="true"></div>
         <div className="container cta-section__inner">

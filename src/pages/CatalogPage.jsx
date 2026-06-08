@@ -78,7 +78,6 @@ export default function CatalogPage() {
 
       <section className="section catalog-section">
         <div className="container">
-          {/* Filter */}
           <div className="catalog-filter" role="group" aria-label="Фильтр по категориям">
             {CATEGORIES.map(cat => (
               <button
@@ -98,12 +97,10 @@ export default function CatalogPage() {
             ))}
           </div>
 
-          {/* Results info */}
           <p className="catalog-count" aria-live="polite">
             Показано: <strong>{filtered.length}</strong> {filtered.length === 1 ? 'объект' : filtered.length < 5 ? 'объекта' : 'объектов'}
           </p>
 
-          {/* Grid */}
           <div className="catalog-grid">
             {filtered.map(item => (
               <CatalogCard key={item.id} item={item} onOpen={handleOpen} />

@@ -25,7 +25,6 @@
   height: 100%;
 }
 
-/* Logo */
 .header__logo {
   display: flex;
   align-items: center;
@@ -47,7 +46,6 @@
   opacity: 0.85;
 }
 
-/* Nav */
 .header__nav-list {
   display: flex;
   align-items: center;
@@ -95,7 +93,6 @@
   color: var(--color-primary);
 }
 
-/* Burger */
 .header__burger {
   display: none;
   flex-direction: column;
@@ -129,7 +126,6 @@
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ===== MOBILE ===== */
 @media (max-width: 768px) {
   .header__burger {
     display: flex;
