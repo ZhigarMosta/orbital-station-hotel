@@ -1,9 +1,5 @@
 import './CatalogFilter.css'
 
-/**
- * Molecule: category filter for the catalog.
- * Stateless — the active category is controlled by the parent page.
- */
 export default function CatalogFilter({ categories, items, activeCategory, onSelect }) {
   const countFor = (categoryId) =>
     categoryId === 'all'
@@ -11,7 +7,7 @@ export default function CatalogFilter({ categories, items, activeCategory, onSel
       : items.filter((item) => item.category === categoryId).length
 
   return (
-    <div className="catalog-filter" role="group" aria-label="Фильтр по категориям">
+    <div className="catalog-filter">
       {categories.map((cat) => (
         <button
           key={cat.id}

@@ -20,7 +20,7 @@ export default function Header() {
       <div className="container header__inner">
         <Logo className="header__logo" onClick={closeMenu} />
 
-        <nav className={`header__nav${menuOpen ? ' header__nav--open' : ''}`} aria-label="Основная навигация">
+        <nav className={`header__nav${menuOpen ? ' header__nav--open' : ''}`}>
           <ul className="header__nav-list">
             <NavItem to="/" end onClick={closeMenu}>Главная</NavItem>
             <NavItem to="/catalog" onClick={closeMenu}>Каталог</NavItem>

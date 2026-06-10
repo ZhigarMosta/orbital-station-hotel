@@ -2,11 +2,6 @@ import { Link } from 'react-router-dom'
 import Icon from '../Icon/Icon'
 import './Button.css'
 
-/**
- * Atom: Button.
- * Renders as a router <Link> (when `to`), an <a> (when `href`),
- * or a native <button>. Visual variants: "primary" | "outline".
- */
 export default function Button({
   variant = 'primary',
   to,

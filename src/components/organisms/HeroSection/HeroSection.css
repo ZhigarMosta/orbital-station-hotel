@@ -5,9 +5,18 @@
   align-items: center;
   overflow: hidden;
   padding-top: var(--header-height);
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0, 212, 255, 0.06) 0%, transparent 70%),
-              radial-gradient(ellipse 60% 40% at 80% 30%, rgba(123, 47, 255, 0.05) 0%, transparent 70%),
-              var(--color-bg);
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(0, 212, 255, 0.06) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 30%,
+      rgba(123, 47, 255, 0.05) 0%,
+      transparent 70%
+    ),
+    var(--color-bg);
 }
 
 .hero__orbs {
@@ -42,8 +51,13 @@
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-30px) scale(1.05); }
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-30px) scale(1.05);
+  }
 }
 
 .hero__content {
@@ -85,7 +99,11 @@
 }
 
 .hero__title-accent {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent-light));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-accent-light)
+  );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -127,7 +145,8 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at 35% 35%,
+  background: radial-gradient(
+    ellipse at 35% 35%,
     #1a6b8a 0%,
     #1e4d7b 20%,
     #0d2e5a 40%,
@@ -135,7 +154,7 @@
     #040e22 100%
   );
   box-shadow:
-    inset -40px -20px 60px rgba(0,0,0,0.6),
+    inset -40px -20px 60px rgba(0, 0, 0, 0.6),
     0 0 80px rgba(0, 212, 255, 0.15),
     0 0 200px rgba(0, 100, 200, 0.08);
   animation: earthSpin 40s linear infinite;
@@ -145,7 +164,8 @@
   position: absolute;
   inset: -20px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center,
+  background: radial-gradient(
+    ellipse at center,
     transparent 40%,
     rgba(0, 212, 255, 0.06) 60%,
     rgba(0, 212, 255, 0.12) 70%,
@@ -154,8 +174,12 @@
 }
 
 @keyframes earthSpin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 768px) {

@@ -64,7 +64,6 @@ npm run preview  # локальный просмотр production-сборки
 - Хранится в состоянии `selectedItem` страницы каталога.
 - Закрывается тремя способами: кнопкой «×», кликом по фону (overlay) и клавишей
   **Escape**.
-- Имеет `role="dialog"` и `aria-modal="true"`.
 - Обработчик Escape и блокировка прокрутки тела очищаются в cleanup `useEffect`.
 
 ## Бургер-меню
@@ -124,6 +123,6 @@ src/
 - [x] Hover-эффекты с transition на карточках и кнопках
 - [x] Подвал: email, телефон, соцсети, местоположение, копирайт с годом
 - [x] Нестандартные шрифты (Google Fonts) и иконки (Font Awesome)
-- [x] Бонус: модальное окно (кнопка / overlay / Escape, role=dialog)
+- [x] Бонус: модальное окно (кнопка / overlay / Escape)
 - [x] Бонус: бургер-меню на мобильных (aria-label, aria-expanded, авто-закрытие)
 - [x] Архитектура Atomic Design

@@ -7,8 +7,8 @@ import './HeroSection.css'
 export default function HeroSection() {
   return (
     <section className="hero">
-      <div className="stars-bg" aria-hidden="true"></div>
-      <div className="hero__orbs" aria-hidden="true">
+      <div className="stars-bg"></div>
+      <div className="hero__orbs">
         <div className="hero__orb hero__orb--1"></div>
         <div className="hero__orb hero__orb--2"></div>
       </div>
@@ -41,7 +41,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="hero__earth" aria-hidden="true">
+      <div className="hero__earth">
         <div className="hero__earth-ball"></div>
         <div className="hero__earth-glow"></div>
       </div>

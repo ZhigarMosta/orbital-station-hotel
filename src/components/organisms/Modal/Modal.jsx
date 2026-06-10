@@ -18,9 +18,9 @@ export default function Modal({ item, onClose }) {
   if (!item) return null
 
   return (
-    <div className="modal-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={item.name}>
+    <div className="modal-overlay" onClick={onClose}>
       <div className="modal" onClick={e => e.stopPropagation()}>
-        <button className="modal__close" onClick={onClose} aria-label="Закрыть">
+        <button className="modal__close" onClick={onClose}>
           <Icon name="fa-xmark" />
         </button>
 

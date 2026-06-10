@@ -3,19 +3,13 @@ import Badge from '../../atoms/Badge/Badge'
 import { CATEGORY_LABELS } from '../../../data/catalogData'
 import './CatalogCard.css'
 
-/**
- * Organism: a single catalog item card.
- * Clickable / keyboard-accessible; opens details via `onOpen`.
- */
 export default function CatalogCard({ item, onOpen }) {
   return (
     <article
       className="catalog-card"
       style={{ '--card-accent': item.color }}
       onClick={() => onOpen(item)}
-      role="button"
       tabIndex={0}
-      aria-label={`Открыть подробности: ${item.name}`}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') onOpen(item) }}
     >
       <div className="catalog-card__icon-wrap">

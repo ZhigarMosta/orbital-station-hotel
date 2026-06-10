@@ -1,6 +1,3 @@
-// Данные главной страницы. У каждого элемента есть стабильный id,
-// чтобы использовать его как React-ключ вместо индекса массива.
-
 export const STATS = [
   { id: 'altitude', icon: 'fa-satellite', value: '400 км', label: 'Над Землёй' },
   { id: 'guests', icon: 'fa-users', value: '1 200+', label: 'Гостей в год' },

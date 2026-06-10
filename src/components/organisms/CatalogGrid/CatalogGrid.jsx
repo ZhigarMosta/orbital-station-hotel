@@ -2,9 +2,6 @@ import Icon from '../../atoms/Icon/Icon'
 import CatalogCard from '../CatalogCard/CatalogCard'
 import './CatalogGrid.css'
 
-/**
- * Organism: grid of catalog cards with an empty-state fallback.
- */
 export default function CatalogGrid({ items, onOpen }) {
   if (items.length === 0) {
     return (

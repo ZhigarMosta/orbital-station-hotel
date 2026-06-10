@@ -1,9 +1,6 @@
 import Icon from '../../atoms/Icon/Icon'
 import './FeatureCard.css'
 
-/**
- * Molecule: a feature item ("Почему Orbital Hotel?" grid).
- */
 export default function FeatureCard({ icon, title, desc }) {
   return (
     <li className="features__item">

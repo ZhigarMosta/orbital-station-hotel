@@ -1,13 +1,10 @@
 import Icon from '../../atoms/Icon/Icon'
 import './TestimonialCard.css'
 
-/**
- * Molecule: a guest testimonial (rating + quote + author).
- */
 export default function TestimonialCard({ name, role, text, stars }) {
   return (
     <div className="testimonial">
-      <div className="testimonial__stars" aria-label={`${stars} из 5 звёзд`}>
+      <div className="testimonial__stars">
         {Array.from({ length: stars }).map((_, j) => (
           <Icon key={j} name="fa-star" />
         ))}
