@@ -6,6 +6,15 @@ export const CATEGORIES = [
   { id: 'tariff', label: 'Тарифы' },
 ]
 
+// Единый источник подписей категорий в единственном числе
+// (используется карточками каталога и модальным окном).
+export const CATEGORY_LABELS = {
+  cabin: 'Каюта',
+  module: 'Модуль',
+  route: 'Маршрут',
+  tariff: 'Тариф',
+}
+
 export const catalogItems = [
   {
     id: 1,

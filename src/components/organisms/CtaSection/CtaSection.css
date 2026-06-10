@@ -1,0 +1,27 @@
+.cta-section {
+  position: relative;
+  background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(0, 212, 255, 0.07) 0%, transparent 70%),
+              var(--color-surface);
+  text-align: center;
+  overflow: hidden;
+}
+
+.cta-section__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-section__title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+
+.cta-section__desc {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 36px;
+  font-weight: 300;
+}

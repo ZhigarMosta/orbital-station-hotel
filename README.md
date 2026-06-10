@@ -1,16 +1,129 @@
-# React + Vite
+# Orbital Station Hotel
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Двухстраничный сайт-каталог на тему **«Орбитальная станция-отель»** — первого
+роскошного отеля на орбите Земли. Главная страница рассказывает о проекте, а
+страница каталога представляет каюты, модули, маршруты и тарифы с фильтрацией и
+подробностями в модальном окне.
 
-Currently, two official plugins are available:
+## Стек
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 19** — UI-библиотека
+- **Vite 8** — сборщик и dev-сервер
+- **react-router-dom 7** — клиентская маршрутизация (SPA)
+- **Google Fonts** — Orbitron (заголовки) и Exo 2 (текст)
+- **Font Awesome 6.5** — иконки
 
-## React Compiler
+Без backend, без TypeScript, без лишних зависимостей.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Команды запуска
 
-## Expanding the ESLint configuration
+```bash
+npm install      # установка зависимостей
+npm run dev      # запуск dev-сервера (http://localhost:5173)
+npm run build    # production-сборка в dist/
+npm run lint     # проверка ESLint
+npm run preview  # локальный просмотр production-сборки
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Страницы
+
+Сайт работает как SPA, страницы реализованы как маршруты:
+
+- `/` — **главная**: hero-блок со слоганом и статистикой, секция «О нас»,
+  блок преимуществ, отзывы гостей и призыв к действию.
+- `/catalog` — **каталог**: hero-заголовок, фильтр по категориям, счётчик
+  результатов, сетка карточек и модальное окно с деталями.
+
+Переходы между страницами происходят без перезагрузки (react-router).
+
+## Каталог
+
+8 объектов, сгруппированных по 4 категориям (плюс фильтр «Все»):
+
+- **Каюты** — «Аврора», люкс «Галактика»
+- **Модули** — спа-модуль «Невесомость», ресторан «Зенит»
+- **Маршруты** — «Лунная одиссея», «Красная планета»
+- **Тарифы** — «Орбита», «Звёздный»
+
+Каждая карточка содержит визуальную иконку, категорию, название, краткое
+описание, список ключевых опций, цену и (при наличии) бейдж. Данные каталога
+лежат в `src/data/catalogData.js`.
+
+## Фильтрация
+
+- Реализована на `useState` (активная категория хранится в состоянии страницы).
+- Исходный массив данных не мутируется — фильтрация возвращает новый массив.
+- Активная кнопка категории визуально выделяется (`--active`).
+- Каждая кнопка показывает количество объектов в категории.
+- Фильтр работает без перезагрузки; пустой результат не ломает страницу —
+  показывается состояние «Ничего не найдено».
+
+## Модальное окно
+
+- Открывается по клику (и по Enter/Space — карточка доступна с клавиатуры).
+- Хранится в состоянии `selectedItem` страницы каталога.
+- Закрывается тремя способами: кнопкой «×», кликом по фону (overlay) и клавишей
+  **Escape**.
+- Имеет `role="dialog"` и `aria-modal="true"`.
+- Обработчик Escape и блокировка прокрутки тела очищаются в cleanup `useEffect`.
+
+## Бургер-меню
+
+- На ширине до 768px появляется кнопка-бургер с `aria-label` и `aria-expanded`.
+- Меню открывается/закрывается по клику.
+- При переходе по ссылке навигации меню автоматически закрывается.
+- Состояние хранится в `useState` компонента `Header`.
+
+## Архитектура (Atomic Design)
+
+Компоненты разделены по уровням Atomic Design:
+
+```
+src/
+├── app/
+│   ├── App.jsx              # корневой компонент
+│   └── router.jsx           # маршруты / и /catalog
+├── assets/
+│   └── images/              # изображения
+├── data/
+│   ├── catalogData.js       # каталог + категории + подписи категорий
+│   └── homeData.js          # данные главной (stats, features, testimonials)
+├── components/
+│   ├── atoms/               # Button, Logo, Badge, Icon
+│   ├── molecules/           # NavItem, CatalogFilter, FeatureCard, StatCard, TestimonialCard
+│   ├── organisms/           # Header, Footer, Modal, HeroSection, AboutSection,
+│   │                        # FeaturesSection, TestimonialsSection, CtaSection,
+│   │                        # CatalogCard, CatalogGrid
+│   ├── templates/           # MainLayout, CatalogLayout
+│   └── pages/               # HomePage, CatalogPage
+├── styles/
+│   ├── variables.css        # CSS-переменные (цвета, шрифты, радиусы, тени)
+│   └── global.css           # сброс, базовые стили, утилиты, .stars-bg
+└── main.jsx                 # точка входа (BrowserRouter)
+```
+
+Принципы распределения:
+
+- **atoms** — простые элементы без бизнес-логики (кнопка, логотип, иконка, бейдж).
+- **molecules** — небольшие составные блоки из атомов (пункт меню, карточка
+  преимущества, фильтр).
+- **organisms** — крупные блоки интерфейса (шапка, подвал, секции, модалка, сетка).
+- **templates** — раскладка страницы (Header + main + Footer).
+- **pages** — конкретные страницы; здесь живёт состояние фильтрации и выбранной
+  карточки.
+
+## Чек-лист выполненных требований
+
+- [x] Главная страница: hero, слоган, секция «О нас», подвал с контактами и копирайтом
+- [x] Отдельная страница каталога с 8 карточками (минимум 6)
+- [x] Карточка: визуальная иконка, название, описание, цена, категория
+- [x] Единая шапка с логотипом и навигацией на всех страницах
+- [x] SPA-навигация без перезагрузки
+- [x] Фильтрация по категориям с подсветкой активной и обработкой пустого результата
+- [x] Адаптивность до 768px без горизонтального скролла
+- [x] Hover-эффекты с transition на карточках и кнопках
+- [x] Подвал: email, телефон, соцсети, местоположение, копирайт с годом
+- [x] Нестандартные шрифты (Google Fonts) и иконки (Font Awesome)
+- [x] Бонус: модальное окно (кнопка / overlay / Escape, role=dialog)
+- [x] Бонус: бургер-меню на мобильных (aria-label, aria-expanded, авто-закрытие)
+- [x] Архитектура Atomic Design
